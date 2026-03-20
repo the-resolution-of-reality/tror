@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Resolution of Reality</title>
+  <meta name="description" content="What does it mean to be an artist in an age of robots? An original series by Benbrick.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+  <script async src="https://subscribe-forms.beehiiv.com/embed.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --blue: #000080; --white: #ffffff; --grey: #aaaaaa; }
+    html, body { width: 100%; height: 100%; background: var(--blue); color: var(--white); font-family: 'Courier Prime', 'Courier New', monospace; overflow: hidden; cursor: default; user-select: none; }
+
+    .screen { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: clamp(2rem, 8vw, 8rem); }
+    .content-block { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+
+    .sad-face { font-family: 'VT323', monospace; font-size: clamp(5rem, 14vw, 11rem); line-height: 1; margin-bottom: clamp(0.4rem, 1.5vw, 1rem); opacity: 0; animation: fadeIn 0.1s 0.2s forwards; }
+    .headline { font-family: 'VT323', monospace; font-size: clamp(2.4rem, 7vw, 5.5rem); line-height: 1.05; margin-bottom: clamp(1.2rem, 3vw, 2.5rem); opacity: 0; animation: fadeIn 0.1s 0.4s forwards; white-space: nowrap; }
+    .subtitle { font-family: 'VT323', monospace; font-size: clamp(1.4rem, 3.2vw, 2.4rem); line-height: 1.3; opacity: 0; animation: fadeIn 0.1s 0.6s forwards; letter-spacing: 0.04em; }
+    .subtitle .cursor { display: inline-block; width: 0.55em; height: 1em; background: var(--white); margin-left: 0.35em; vertical-align: text-bottom; animation: blink 0.9s step-end infinite; }
+
+    .gap { height: clamp(3rem, 7vw, 5rem); opacity: 0; animation: fadeIn 0.1s 0.7s forwards; }
+    .email-section { opacity: 0; animation: fadeIn 0.1s 0.9s forwards; align-self: flex-start; display: flex; justify-content: flex-start; }
+
+    .garble-char { display: inline; cursor: crosshair; }
+
+    .series-logo { position: fixed; bottom: clamp(1.5rem, 4vw, 3rem); right: clamp(1.5rem, 4vw, 3rem); opacity: 0; animation: fadeIn 0.1s 1.2s forwards; text-align: right; line-height: 1.4; text-decoration: none; }
+    .series-logo .an       { font-family: 'Courier Prime', monospace; font-size: clamp(0.7rem, 1.2vw, 0.9rem); color: var(--grey); text-transform: uppercase; letter-spacing: 0.22em; display: block; }
+    .series-logo .original { font-family: 'VT323', monospace; font-size: clamp(1.1rem, 2vw, 1.6rem); color: var(--grey); text-transform: uppercase; letter-spacing: 0.14em; display: block; line-height: 1.1; }
+    .series-logo .series-by { font-family: 'Courier Prime', monospace; font-size: clamp(0.7rem, 1.2vw, 0.9rem); color: var(--grey); text-transform: uppercase; letter-spacing: 0.22em; display: block; }
+    .series-logo .name { font-family: 'VT323', monospace; font-size: clamp(2rem, 4vw, 3.2rem); color: var(--white); letter-spacing: 0.08em; display: block; line-height: 1; margin-top: 2px; }
+
+    .scanlines { position: fixed; inset: 0; background: repeating-linear-gradient(to bottom, transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px); pointer-events: none; z-index: 10; }
+    .vignette { position: fixed; inset: 0; background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.4) 100%); pointer-events: none; z-index: 9; }
+
+    @keyframes fadeIn { to { opacity: 1; } }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+    @media (max-width: 480px) { .screen { justify-content: flex-start; padding-top: 4rem; } }
+  </style>
+</head>
+<body>
+
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+
+  <a href="https://www.benbrick.co.uk" target="_blank" class="series-logo">
+    <span class="an">An</span>
+    <span class="original">Original</span>
+    <span class="series-by">Series by</span>
+    <span class="name">Benbrick</span>
+  </a>
+
+  <div class="screen">
+    <div class="content-block">
+      <div class="sad-face">:(</div>
+      <div class="headline">The Resolution of Reality</div>
+      <div class="subtitle">What does it mean to be an<br>artist in an age of robots?<span class="cursor"></span></div>
+      <div class="gap"></div>
+      <div class="email-section">
+        <iframe src="https://subscribe-forms.beehiiv.com/22a04196-b95f-44bb-8093-f63585368ca8" class="beehiiv-embed" data-test-id="beehiiv-embed" frameborder="0" scrolling="no" style="width: 560px; height: 297px; margin: 0; border-radius: 0px !important; background-color: transparent; box-shadow: none; max-width: 100%;"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GARBLE_CHARS = '!@#$%^&*<>?/|[]{}~`0123456789░▒▓█▄▀■□+=-_.,;:';
+    function rnd() { return GARBLE_CHARS[Math.floor(Math.random() * GARBLE_CHARS.length)]; }
+
+    function wrapTextNodes(el) {
+      const toReplace = [];
+      el.childNodes.forEach(node => { if (node.nodeType === Node.TEXT_NODE) toReplace.push(node); });
+      toReplace.forEach(node => {
+        const frag = document.createDocumentFragment();
+        for (const ch of node.textContent) {
+          if (ch === ' ' || ch === '\n') {
+            frag.appendChild(document.createTextNode(ch));
+          } else {
+            const span = document.createElement('span');
+            span.className = 'garble-char';
+            span.dataset.original = ch;
+            span.textContent = ch;
+            span.addEventListener('mouseenter', () => {
+              span._garbling = true;
+              if (span._iv) clearInterval(span._iv);
+              span._iv = setInterval(() => { if (span._garbling) span.textContent = rnd(); }, 50);
+            });
+            span.addEventListener('mouseleave', () => {
+              span._garbling = false;
+              if (span._iv) clearInterval(span._iv);
+              span.textContent = span.dataset.original;
+            });
+            frag.appendChild(span);
+          }
+        }
+        node.parentNode.replaceChild(frag, node);
+      });
+    }
+
+    window.addEventListener('load', () => {
+      wrapTextNodes(document.querySelector('.headline'));
+      wrapTextNodes(document.querySelector('.subtitle'));
+    });
+  </script>
+
+</body>
+</html>
